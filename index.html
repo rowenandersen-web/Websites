@@ -233,7 +233,7 @@ const code=$('code').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16);
 if(!code){ostat('Type a room code first (the same one your friends use).');return}
 nick=($('nick').value.trim()||nick).slice(0,12);
 try{const r=window.claude&&await window.claude.use('room');
-if(!r){ostat('Online play isn’t available here. Open this page on claude.ai while signed in.');return}
+if(!r){ostat('Online race only works when the game is opened inside Claude. Solo modes work everywhere!');return}
 room=await r.join('cc-'+code);
 room.onPeers(ch=>{peersList=ch.peers;ostat('In room “'+code+'” · '+ch.peers.length+' player'+(ch.peers.length===1?'':'s')+' online')});
 ostat('In room “'+code+'”. Pick a mode to start racing.');$('join').textContent='Leave';
